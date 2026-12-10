@@ -148,9 +148,10 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px -30px rgba(0,0,0,.9);
     transition:transform .18s cubic-bezier(.2,.7,.2,1),border-color .18s,box-shadow .18s,background .18s;
     -webkit-tap-highlight-color:transparent}
-  a.card::after{content:"";position:absolute;top:0;bottom:0;width:46%;pointer-events:none;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);
-    transform:translateX(-140%) skewX(-12deg);transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+  a.card::after{content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:42%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.20),transparent);
+    transform:translateX(-170%) skewX(-12deg);opacity:0;
+    transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .25s}
   a.card .ic{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;
     font-size:21px;background:linear-gradient(150deg,rgba(34,211,238,.28),rgba(139,92,246,.30));
     border:1px solid rgba(255,255,255,.18);
@@ -161,7 +162,7 @@
     transform:translateY(-3px);border-color:rgba(34,211,238,.5);outline:none;
     background:linear-gradient(150deg,rgba(34,211,238,.18),rgba(139,92,246,.16));
     box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 26px 60px -28px rgba(34,211,238,.55)}
-  a.card:hover::after,a.card:focus-visible::after{transform:translateX(340%) skewX(-12deg)}
+  a.card:hover::after,a.card:focus-visible::after{transform:translateX(330%) skewX(-12deg);opacity:1}
   a.card:hover .arrow,a.card:focus-visible .arrow{color:#7fe9ff;transform:translateX(-5px)}
   a.card:active{transform:scale(.985)}
   @media(max-width:430px){a.card{min-height:70px;padding:13px 14px;gap:12px;border-radius:18px}
