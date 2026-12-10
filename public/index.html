@@ -3,179 +3,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b10">
+<meta name="theme-color" content="#05070c">
 <meta name="color-scheme" content="dark">
 <title>سياسة الخصوصية | MOHASABRY GRAM</title>
 <meta name="description" content="سياسة الخصوصية الرسمية لتطبيق MOHASABRY GRAM - المطور MOHASABRY MODDER">
 <style>
   :root{
-    --bg:#070b10;
-    --sheet:#0d141d;
-    --elev:#111a25;
-    --line:rgba(255,255,255,.075);
-    --line-strong:rgba(255,255,255,.13);
-    --txt:#eaf1f8;
-    --muted:#93a5ba;
-    --c1:#35e0c8;
-    --c2:#7c5cff;
-    --radius:24px;
+    --ink:#eef4fb;
+    --dim:#9db0c6;
+    --c1:#22d3ee;
+    --c2:#8b5cf6;
+    --c3:#f472b6;
+    --glass-a:rgba(255,255,255,.085);
+    --glass-b:rgba(255,255,255,.022);
+    --line:rgba(255,255,255,.11);
+    --r:26px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;background:var(--bg);color:var(--txt);
+    margin:0;background:#05070c;color:var(--ink);
     font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",Arial,sans-serif;
     line-height:1.95;-webkit-font-smoothing:antialiased;
-    padding:clamp(12px,3vw,28px) clamp(10px,3vw,28px) 0;
+    padding:clamp(12px,3vw,26px) clamp(10px,3vw,26px) 0;overflow-x:hidden;
   }
-  /* texture + glow behind everything */
-  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:
-      radial-gradient(900px 500px at 88% -12%, rgba(124,92,255,.20), transparent 62%),
-      radial-gradient(800px 460px at 6% 8%, rgba(53,224,200,.12), transparent 60%),
-      radial-gradient(700px 700px at 50% 115%, rgba(124,92,255,.10), transparent 60%);
-  }
-  .bg::after{content:"";position:absolute;inset:0;opacity:.35;
-    background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-                     linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
-    -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
-  }
-  #bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:50;
-    background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:0 0 3px 3px;
-    transition:width .08s linear}
 
-  .wrap{max-width:1080px;margin:0 auto}
-
-  /* ---------- HERO ---------- */
-  .hero{position:relative;overflow:hidden;border:1px solid var(--line);
-    border-radius:var(--radius);padding:clamp(30px,7vw,64px) clamp(20px,5vw,48px);
-    background:linear-gradient(180deg,#0e1723 0%,#0a1119 100%);}
-  .hero::before{content:"";position:absolute;inset:-1px;pointer-events:none;
+  /* ---------- animated light field (what the glass blurs) ---------- */
+  .bg{position:fixed;inset:-18%;z-index:-2;
     background:
-      radial-gradient(620px 300px at 88% -30%, rgba(124,92,255,.45), transparent 65%),
-      radial-gradient(520px 260px at 4% 130%, rgba(53,224,200,.22), transparent 65%);}
-  .hero>*{position:relative}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;
-    color:var(--c1);text-transform:uppercase;font-weight:700}
-  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--c1);box-shadow:0 0 12px var(--c1);font-style:normal}
-  .brand{margin:14px 0 0;font-size:clamp(34px,7.5vw,64px);font-weight:900;line-height:1.08;letter-spacing:-.5px}
-  .brand b{background:linear-gradient(92deg,var(--c1) 8%,#8ff0e4 34%,var(--c2) 96%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
-  .hero h1{margin:10px 0 0;font-size:clamp(17px,3.4vw,23px);font-weight:600;color:#cfdcea}
-  .hero p{margin:14px 0 0;max-width:56ch;color:var(--muted);font-size:clamp(14px,2.6vw,16px);line-height:1.9}
+      radial-gradient(38% 34% at 80% 6%, rgba(139,92,246,.62), transparent 70%),
+      radial-gradient(36% 30% at 10% 22%, rgba(34,211,238,.42), transparent 70%),
+      radial-gradient(44% 38% at 52% 96%, rgba(244,114,182,.26), transparent 70%),
+      #05070c;
+    animation:drift 26s ease-in-out infinite alternate;will-change:transform}
+  @keyframes drift{to{transform:translate3d(-3%,2%,0) scale(1.07)}}
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+  #bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:60;border-radius:0 0 4px 4px;
+    background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));transition:width .08s linear}
+
+  .wrap{max-width:1100px;margin:0 auto}
+
+  /* ---------- glass primitive ---------- */
+  .glass{position:relative;border-radius:var(--r);border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--glass-a),var(--glass-b) 26%),rgba(12,18,28,.55);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.4),
+               0 30px 70px -42px rgba(0,0,0,.95)}
+
+  /* ---------- hero ---------- */
+  .hero{overflow:hidden;padding:clamp(30px,6.4vw,62px) clamp(20px,4.6vw,52px)}
+  .hero::before{content:"";position:absolute;top:-55%;inset-inline-end:-18%;width:70%;height:150%;
+    background:radial-gradient(closest-side,rgba(139,92,246,.55),rgba(34,211,238,.12) 62%,transparent 72%);
+    filter:blur(18px);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(120deg,rgba(34,211,238,.10),transparent 38%,rgba(244,114,182,.08))}
+  .hero>*{position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+    letter-spacing:.16em;color:#bff5ff;text-transform:uppercase;
+    padding:7px 13px;border-radius:999px;border:1px solid rgba(34,211,238,.32);
+    background:rgba(34,211,238,.10)}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--c1);
+    box-shadow:0 0 14px 2px rgba(34,211,238,.9);font-style:normal}
+  .brand{margin:18px 0 0;font-size:clamp(35px,7.6vw,66px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+  .brand b{background:linear-gradient(96deg,var(--c1) 6%,#a5f3fc 38%,var(--c2) 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1{margin:12px 0 0;font-size:clamp(17px,3.3vw,24px);font-weight:700;color:#e6eefa;line-height:1.7}
+  .hero p{margin:12px 0 0;max-width:58ch;color:var(--dim);font-size:clamp(14px,2.5vw,16px)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .chip{font-size:12.5px;color:#c7d6e6;border:1px solid var(--line-strong);
-    background:rgba(255,255,255,.035);padding:6px 12px;border-radius:999px;white-space:nowrap}
-  .chip b{color:#fff;font-weight:700}
+  .chip{font-size:12.5px;color:#cddcec;padding:7px 13px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);white-space:nowrap}
+  .chip b{color:#fff;font-weight:800}
 
-  /* ---------- LAYOUT ---------- */
-  .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:22px}
-  @media(min-width:940px){.layout{grid-template-columns:212px minmax(0,1fr);gap:30px;align-items:start}}
+  /* three facts, still glass */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+  .stat{padding:16px 10px;text-align:center;border-radius:18px;
+    border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .stat b{display:block;font-size:clamp(24px,5vw,32px);font-weight:900;line-height:1.1;
+    background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{display:block;margin-top:4px;font-size:clamp(11.5px,2.4vw,13px);color:var(--dim);line-height:1.5}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px}
+  @media(min-width:980px){.grid{grid-template-columns:238px minmax(0,1fr);gap:22px;align-items:start}}
 
   .rail{display:none}
-  @media(min-width:940px){
-    .rail{display:block;position:sticky;top:26px;padding:6px 2px}
-    .rail .rt{font-size:11.5px;letter-spacing:.16em;color:var(--muted);margin:0 0 12px;font-weight:700}
-    .rail a{display:block;text-decoration:none;color:#a9bacd;font-size:13.5px;padding:7px 0 7px 0;
-      border-inline-start:1px solid var(--line);padding-inline-start:12px;transition:color .15s,border-color .15s}
-    .rail a span{color:#5d6f83;font-variant-numeric:tabular-nums;margin-inline-end:7px;font-size:12px}
-    .rail a:hover,.rail a:focus-visible{color:#fff;border-color:var(--c1)}
+  @media(min-width:980px){
+    .rail{display:block;position:sticky;top:22px;padding:18px 16px}
+    .rail .rt{margin:0 0 12px;font-size:11px;letter-spacing:.18em;font-weight:800;color:#8ea3ba}
+    .rail nav{display:grid;gap:2px}
+    .rail a{display:flex;gap:9px;align-items:center;text-decoration:none;color:#aebfd2;
+      font-size:13px;padding:7px 9px;border-radius:10px;transition:background .16s,color .16s}
+    .rail a span{color:#5f7286;font-size:11.5px;font-variant-numeric:tabular-nums}
+    .rail a:hover,.rail a:focus-visible{background:rgba(255,255,255,.07);color:#fff}
+    .rail a:hover span{color:var(--c1)}
   }
 
-  /* ---------- SHEET ---------- */
-  .sheet{background:linear-gradient(180deg,rgba(17,26,37,.92),rgba(13,20,29,.92));
-    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-    box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
-  .sec{position:relative;padding:clamp(22px,4.2vw,34px) clamp(18px,4.2vw,38px)}
-  .sec+.sec{border-top:1px solid var(--line)}
-  .sec h2{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;
-    font-size:clamp(17px,3.3vw,21px);font-weight:800;color:#fff;letter-spacing:-.2px}
-  .sec h2 .num{font-size:12.5px;font-weight:800;color:var(--c1);font-variant-numeric:tabular-nums;
-    letter-spacing:.06em;padding:3px 9px;border-radius:8px;background:rgba(53,224,200,.09);
-    border:1px solid rgba(53,224,200,.22);line-height:1.5;flex:0 0 auto}
-  .sec p{margin:0 0 12px;color:#d7e3ef;font-size:clamp(14.5px,2.7vw,16px);line-height:1.95}
+  .stack{display:grid;gap:14px}
+  .sec{padding:clamp(20px,4vw,32px)}
+  .sec h2{display:flex;align-items:center;gap:12px;margin:0 0 12px;
+    font-size:clamp(17px,3.1vw,21px);font-weight:800;color:#fff;letter-spacing:-.2px;line-height:1.5}
+  .sec h2 .num{flex:0 0 auto;font-size:12px;font-weight:900;letter-spacing:.05em;
+    color:#d8f8ff;padding:4px 10px;border-radius:10px;line-height:1.6;
+    background:linear-gradient(140deg,rgba(34,211,238,.24),rgba(139,92,246,.24));
+    border:1px solid rgba(255,255,255,.16)}
+  .sec p{margin:0 0 12px;color:#d9e4f0;font-size:clamp(14.5px,2.6vw,16px)}
   .sec p:last-child{margin-bottom:0}
-  .sec strong{color:#fff;font-weight:700}
-  .sec ul{margin:0 0 12px;padding:0;list-style:none}
-  .sec li{position:relative;padding-inline-start:22px;margin-bottom:9px;color:#d7e3ef;
-    font-size:clamp(14.5px,2.7vw,16px)}
-  .sec li::before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:7px;height:7px;
-    border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c1),var(--c2))}
-  .sec li:last-child{margin-bottom:0}
-  .lead{color:#fff!important;font-size:clamp(15px,2.9vw,17.5px)!important}
-  .note{margin-top:14px;border:1px solid rgba(124,92,255,.28);border-radius:16px;
-    background:linear-gradient(135deg,rgba(124,92,255,.10),rgba(53,224,200,.05));
-    padding:14px 16px;color:#cfdbe8;font-size:clamp(14px,2.6vw,15.5px)}
+  .sec strong{color:#fff;font-weight:800}
+  .lead{color:#fff!important;font-size:clamp(15px,2.8vw,17.5px)!important}
+  .sec ul{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:9px}
+  .sec li{position:relative;padding-inline-start:24px;color:#d9e4f0;font-size:clamp(14.5px,2.6vw,16px)}
+  .sec li::before{content:"";position:absolute;inset-inline-start:3px;top:.75em;width:8px;height:8px;
+    border-radius:2px;transform:rotate(45deg);
+    background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 10px rgba(34,211,238,.55)}
+  .note{margin-top:14px;padding:15px 17px;border-radius:18px;color:#d5e2ef;
+    border:1px solid rgba(139,92,246,.32);
+    background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(34,211,238,.07));
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:clamp(14px,2.5vw,15.5px)}
   .note b{color:#fff}
-  a.inline{color:var(--c1);text-decoration:none;border-bottom:1px solid rgba(53,224,200,.45);
-    padding-bottom:1px;transition:border-color .15s}
-  a.inline:hover{border-color:var(--c1)}
+  a.inline{color:#7fe9ff;text-decoration:none;border-bottom:1px solid rgba(127,233,255,.45)}
+  a.inline:hover{border-color:#7fe9ff}
 
-  /* ---------- CHANNELS ---------- */
-  .channels{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);
-    padding:clamp(20px,4vw,30px);position:relative;overflow:hidden;
-    background:linear-gradient(180deg,rgba(19,29,41,.95),rgba(13,20,29,.95))}
-  .channels::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(520px 240px at 90% -10%, rgba(53,224,200,.14), transparent 65%),
-               radial-gradient(520px 260px at 0% 110%, rgba(124,92,255,.16), transparent 65%)}
-  .channels>*{position:relative}
-  .channels h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:clamp(18px,3.4vw,22px);color:#fff;font-weight:800}
-  .channels h2 .num{font-size:12.5px;color:var(--c1);background:rgba(53,224,200,.09);
-    border:1px solid rgba(53,224,200,.22);padding:3px 9px;border-radius:8px;line-height:1.5}
-  .channels .sub{margin:0 0 18px;color:var(--muted);font-size:13.5px}
+  /* ---------- channels: the centrepiece ---------- */
+  .channels{padding:clamp(20px,4vw,34px);overflow:hidden}
+  .channels::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(60% 45% at 88% -12%,rgba(34,211,238,.22),transparent 70%),
+               radial-gradient(60% 45% at 6% 112%,rgba(139,92,246,.26),transparent 70%)}
+  .channels>*{position:relative;z-index:1}
+  .channels h2{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(18px,3.2vw,22px);font-weight:800;color:#fff}
+  .channels h2 .num{font-size:12px;font-weight:900;color:#d8f8ff;padding:4px 10px;border-radius:10px;
+    background:linear-gradient(140deg,rgba(34,211,238,.24),rgba(139,92,246,.24));
+    border:1px solid rgba(255,255,255,.16)}
+  .channels .sub{margin:10px 0 18px;color:var(--dim);font-size:13.5px}
   .channels .sub span{display:block}
-  .links{display:grid;gap:11px}
-  a.card{
-    position:relative;display:flex;align-items:center;gap:14px;min-height:74px;
-    padding:15px 17px;text-decoration:none;color:#fff;font-weight:700;
-    font-size:clamp(15px,2.9vw,17px);
-    background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
-    border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;
-    transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  a.card::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .2s;
-    background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.09) 48%,transparent 66%);
-    transform:translateX(-30%)}
-  a.card .ic{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;
-    font-size:21px;background:linear-gradient(150deg,rgba(53,224,200,.20),rgba(124,92,255,.20));
-    border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-  a.card .lbl{flex:1;text-align:start}
-  a.card .arrow{flex:0 0 auto;color:#8fa2b6;font-size:17px;transition:transform .16s,color .16s}
-  a.card:hover,a.card:focus-visible{border-color:rgba(53,224,200,.55);transform:translateY(-2px);
-    box-shadow:0 16px 34px -18px rgba(53,224,200,.55);outline:none;
-    background:linear-gradient(135deg,rgba(53,224,200,.14),rgba(124,92,255,.14))}
-  a.card:hover::after,a.card:focus-visible::after{opacity:1}
-  a.card:hover .arrow,a.card:focus-visible .arrow{color:var(--c1);transform:translateX(-5px)}
-  a.card:active{transform:scale(.985)}
-  @media(max-width:420px){a.card{min-height:68px;padding:13px 14px;gap:12px}
-    a.card .ic{flex-basis:42px;width:42px;height:42px;border-radius:12px;font-size:19px}}
 
-  /* ---------- FOOTER ---------- */
-  footer{margin:26px auto 0;max-width:1080px;padding:22px 6px 34px;text-align:center;
-    border-top:1px solid var(--line)}
-  footer .dev{font-weight:800;color:#fff;letter-spacing:.06em;font-size:14px}
-  footer .meta{display:flex;flex-wrap:wrap;justify-content:center;color:#7d8fa3;font-size:12.5px;margin-top:6px;line-height:1.9}
-  footer .meta span+span::before{content:"·";color:#3b4a5a;margin:0 8px}
+  .links{display:grid;gap:11px}
+  a.card{position:relative;display:flex;align-items:center;gap:15px;min-height:76px;
+    padding:15px 17px;text-decoration:none;color:#fff;font-weight:800;
+    font-size:clamp(15px,2.8vw,17px);border-radius:20px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);
+    background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px -30px rgba(0,0,0,.9);
+    transition:transform .18s cubic-bezier(.2,.7,.2,1),border-color .18s,box-shadow .18s,background .18s;
+    -webkit-tap-highlight-color:transparent}
+  a.card::after{content:"";position:absolute;top:0;bottom:0;width:46%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);
+    transform:translateX(-140%) skewX(-12deg);transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+  a.card .ic{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;
+    font-size:21px;background:linear-gradient(150deg,rgba(34,211,238,.28),rgba(139,92,246,.30));
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px -12px rgba(34,211,238,.8)}
+  a.card .lbl{flex:1;text-align:start}
+  a.card .arrow{flex:0 0 auto;color:#9fb2c6;font-size:17px;transition:transform .18s,color .18s}
+  a.card:hover,a.card:focus-visible{
+    transform:translateY(-3px);border-color:rgba(34,211,238,.5);outline:none;
+    background:linear-gradient(150deg,rgba(34,211,238,.18),rgba(139,92,246,.16));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 26px 60px -28px rgba(34,211,238,.55)}
+  a.card:hover::after,a.card:focus-visible::after{transform:translateX(340%) skewX(-12deg)}
+  a.card:hover .arrow,a.card:focus-visible .arrow{color:#7fe9ff;transform:translateX(-5px)}
+  a.card:active{transform:scale(.985)}
+  @media(max-width:430px){a.card{min-height:70px;padding:13px 14px;gap:12px;border-radius:18px}
+    a.card .ic{flex-basis:44px;width:44px;height:44px;border-radius:13px;font-size:19px}}
+
+  /* ---------- footer ---------- */
+  footer{max-width:1100px;margin:20px auto 0;padding:24px 8px 34px;text-align:center}
+  footer .dev{font-weight:900;letter-spacing:.14em;font-size:13.5px;
+    background:linear-gradient(96deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  footer .meta{display:flex;flex-wrap:wrap;justify-content:center;color:#8497ac;font-size:12.5px;margin-top:8px}
+  footer .meta span+span::before{content:"·";color:#3d4c5e;margin:0 9px}
   @media(max-width:520px){footer .meta{gap:0 14px}footer .meta span+span::before{content:"";margin:0}}
 
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
-    a.card{transition:none} #bar{transition:none}}
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}.bg{animation:none}
+    .reveal,.reveal.in{opacity:1;transform:none;transition:none}
+    a.card,a.card::after,#bar{transition:none}
+  }
+  /* lighter blur where it is expensive */
+  @media(max-width:560px){
+    .glass{-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+    a.card{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  }
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 <div id="bar" aria-hidden="true"></div>
 
 <div class="wrap">
 
-  <header class="hero">
+  <header class="hero glass reveal">
     <div class="eyebrow"><i></i>سياسة الخصوصية</div>
     <div class="brand">MOHASABRY <b>GRAM</b></div>
     <h1>خصوصيتك في سطر واحد: التطبيق لا يجمع عنك أي بيانات.</h1>
     <p>صفحة واحدة تقولك بالظبط إيه اللي بيحصل في بياناتك وإيه اللي مش بيحصل، من غير كلام عام ومن غير شروط مخفية.</p>
+
+    <div class="stats">
+      <div class="stat"><b>0</b><span>بيانات مجمّعة</span></div>
+      <div class="stat"><b>0</b><span>إعلانات</span></div>
+      <div class="stat"><b>0</b><span>أدوات تتبّع</span></div>
+    </div>
+
     <div class="chips">
       <span class="chip">التطبيق <b>MOHASABRY GRAM</b></span>
       <span class="chip">المطور <b>MOHASABRY MODDER</b></span>
@@ -184,9 +217,9 @@
     </div>
   </header>
 
-  <div class="layout">
+  <div class="grid">
 
-    <aside class="rail" aria-label="محتويات الصفحة">
+    <aside class="rail glass" aria-label="محتويات الصفحة">
       <p class="rt">المحتويات</p>
       <nav>
         <a href="#s1"><span>01</span>مقدمة</a>
@@ -201,68 +234,60 @@
       </nav>
     </aside>
 
-    <main>
-      <div class="sheet">
+    <main class="stack">
 
-        <section class="sec" id="s1">
-          <h2><span class="num">01</span>مقدمة</h2>
-          <p>هذه سياسة الخصوصية الخاصة بتطبيق <strong>MOHASABRY GRAM</strong>، من تطوير <strong>MOHASABRY MODDER</strong>. هدفها إنك تعرف بالظبط إيه اللي بيحصل في بياناتك وإيه اللي مش بيحصل، من غير كلام عام.</p>
-          <p class="lead">الخلاصة: التطبيق نفسه لا يجمع ولا يخزّن ولا يرسل أي بيانات شخصية عنك لأي جهة. كل حاجة بتشتغل على جهازك، ومفيش عندنا سيرفر بنستقبل فيه بياناتك.</p>
-        </section>
+      <section class="sec glass reveal" id="s1">
+        <h2><span class="num">01</span>مقدمة</h2>
+        <p>هذه سياسة الخصوصية الخاصة بتطبيق <strong>MOHASABRY GRAM</strong>، من تطوير <strong>MOHASABRY MODDER</strong>. هدفها إنك تعرف بالظبط إيه اللي بيحصل في بياناتك وإيه اللي مش بيحصل، من غير كلام عام.</p>
+        <p class="lead">الخلاصة: التطبيق نفسه لا يجمع ولا يخزّن ولا يرسل أي بيانات شخصية عنك لأي جهة. كل حاجة بتشتغل على جهازك، ومفيش عندنا سيرفر بنستقبل فيه بياناتك.</p>
+      </section>
 
-        <section class="sec" id="s2">
-          <h2><span class="num">02</span>البيانات اللي بنجمعها</h2>
-          <p>لا شيء. التطبيق لا يجمع أي بيانات شخصية، ولا يطلب منك رقم هاتف أو بريد إلكتروني أو أي معلومة زيادة عن اللي تيليجرام نفسه بيطلبه لتسجيل الدخول.</p>
-          <ul>
-            <li>لا إعلانات، ولا شبكات إعلانية.</li>
-            <li>لا أدوات تتبّع، ولا تحليلات، ولا تقارير استخدام.</li>
-            <li>لا تقارير أعطال بتتبعت لأي سيرفر.</li>
-            <li>لا بيع ولا تأجير ولا مشاركة لأي بيانات مع أي طرف.</li>
-          </ul>
-        </section>
+      <section class="sec glass reveal" id="s2">
+        <h2><span class="num">02</span>البيانات اللي بنجمعها</h2>
+        <p>لا شيء. التطبيق لا يجمع أي بيانات شخصية، ولا يطلب منك رقم هاتف أو بريد إلكتروني أو أي معلومة زيادة عن اللي تيليجرام نفسه بيطلبه لتسجيل الدخول.</p>
+        <ul>
+          <li>لا إعلانات، ولا شبكات إعلانية.</li>
+          <li>لا أدوات تتبّع، ولا تحليلات، ولا تقارير استخدام.</li>
+          <li>لا تقارير أعطال بتتبعت لأي سيرفر.</li>
+          <li>لا بيع ولا تأجير ولا مشاركة لأي بيانات مع أي طرف.</li>
+        </ul>
+      </section>
 
-        <section class="sec" id="s3">
-          <h2><span class="num">03</span>حسابك ورسائلك وتيليجرام</h2>
-          <p>التطبيق واجهة للدخول على حسابك في تيليجرام، فهو بيتصل بسيرفرات تيليجرام الرسمية عشان يشتغل: تسجيل الدخول، المحادثات، الوسائط، المكالمات، وجهات الاتصال. يعني حسابك ورسائلك محفوظة عند تيليجرام ومحكومة بشروط استخدام تيليجرام وسياسة الخصوصية الخاصة بتيليجرام، ومش عندنا إحنا.</p>
-          <p>أي حاجة بتوصل تيليجرام بتخضع لسياسة تيليجرام، وننصحك تقراها من هنا: <a class="inline" href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">سياسة الخصوصية الخاصة بتيليجرام</a>.</p>
-          <div class="note"><b>ملاحظة مهمة:</b> التطبيق نسخة معدّلة (غير رسمية) ومش تابع لتيليجرام ولا مرتبط بيهم رسميًا، والاسم والعلامة التجارية الخاصة بتيليجرام ملك لأصحابها. استخدام أي نسخة غير رسمية مسؤوليتك أنت، وبيخضع لشروط تيليجرام.</div>
-        </section>
+      <section class="sec glass reveal" id="s3">
+        <h2><span class="num">03</span>حسابك ورسائلك وتيليجرام</h2>
+        <p>التطبيق واجهة للدخول على حسابك في تيليجرام، فهو بيتصل بسيرفرات تيليجرام الرسمية عشان يشتغل: تسجيل الدخول، المحادثات، الوسائط، المكالمات، وجهات الاتصال. يعني حسابك ورسائلك محفوظة عند تيليجرام ومحكومة بشروط استخدام تيليجرام وسياسة الخصوصية الخاصة بتيليجرام، ومش عندنا إحنا.</p>
+        <p>أي حاجة بتوصل تيليجرام بتخضع لسياسة تيليجرام، وننصحك تقراها من هنا: <a class="inline" href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">سياسة الخصوصية الخاصة بتيليجرام</a>.</p>
+        <div class="note"><b>ملاحظة مهمة:</b> التطبيق نسخة معدّلة (غير رسمية) ومش تابع لتيليجرام ولا مرتبط بيهم رسميًا، والاسم والعلامة التجارية الخاصة بتيليجرام ملك لأصحابها. استخدام أي نسخة غير رسمية مسؤوليتك أنت، وبيخضع لشروط تيليجرام.</div>
+      </section>
 
-        <section class="sec" id="s4">
-          <h2><span class="num">04</span>اللي بيتخزن على جهازك</h2>
-          <p>زي أي تطبيق محادثات، فيه بيانات بتتخزن محليًا على جهازك عشان التطبيق يشتغل بسرعة ومن غير إنترنت:</p>
-          <ul>
-            <li>ملفات الجلسة اللي بتخليك داخل على حسابك من غير تسجيل دخول كل مرة.</li>
-            <li>كاش الرسائل والوسائط (صور، فيديو، ملفات، ملصقات) اللي بتفتحها.</li>
-            <li>إعدادات التطبيق وتفضيلاتك، زي الثيم ونمط فقاعة الرسالة.</li>
-          </ul>
-          <p>كل ده على جهازك لوحده، ومحدش بيبعته لأي مكان غير تيليجرام نفسه في حدود تشغيل حسابك. ولو عملت تسجيل خروج أو شيلت التطبيق من الجهاز، البيانات المحلية دي بتتمسح.</p>
-        </section>
+      <section class="sec glass reveal" id="s4">
+        <h2><span class="num">04</span>اللي بيتخزن على جهازك</h2>
+        <p>زي أي تطبيق محادثات، فيه بيانات بتتخزن محليًا على جهازك عشان التطبيق يشتغل بسرعة ومن غير إنترنت:</p>
+        <ul>
+          <li>ملفات الجلسة اللي بتخليك داخل على حسابك من غير تسجيل دخول كل مرة.</li>
+          <li>كاش الرسائل والوسائط (صور، فيديو، ملفات، ملصقات) اللي بتفتحها.</li>
+          <li>إعدادات التطبيق وتفضيلاتك، زي الثيم ونمط فقاعة الرسالة.</li>
+        </ul>
+        <p>كل ده على جهازك لوحده، ومحدش بيبعته لأي مكان غير تيليجرام نفسه في حدود تشغيل حسابك. ولو عملت تسجيل خروج أو شيلت التطبيق من الجهاز، البيانات المحلية دي بتتمسح.</p>
+      </section>
 
-        <section class="sec" id="s5">
-          <h2><span class="num">05</span>الأذونات</h2>
-          <p>التطبيق بيطلب الأذونات اللي محتاجها عشان يشتغل كتطبيق محادثات: الكاميرا والميكروفون (مكالمات، صور، فويس)، التخزين أو الملفات (إرسال واستقبال الوسائط)، وجهات الاتصال (لو اخترت تدعو حد أو تلاقي أصحابك)، والإشعارات. كل إذن بيستخدم في الغرض اللي طلبه عشانه بس، وتقدر ترفضه أو توقفه من إعدادات الجهاز.</p>
-        </section>
+      <section class="sec glass reveal" id="s5">
+        <h2><span class="num">05</span>الأذونات</h2>
+        <p>التطبيق بيطلب الأذونات اللي محتاجها عشان يشتغل كتطبيق محادثات: الكاميرا والميكروفون (مكالمات، صور، فويس)، التخزين أو الملفات (إرسال واستقبال الوسائط)، وجهات الاتصال (لو اخترت تدعو حد أو تلاقي أصحابك)، والإشعارات. كل إذن بيستخدم في الغرض اللي طلبه عشانه بس، وتقدر ترفضه أو توقفه من إعدادات الجهاز.</p>
+      </section>
 
-        <section class="sec" id="s6">
-          <h2><span class="num">06</span>الروابط والخدمات الخارجية</h2>
-          <p>فيه روابط في التطبيق بتفتح برّه، زي قنواتي وروابط التحميل والملفات. لما تفتح رابط خارجي، بتنتقل لموقع تاني له سياسة خصوصية خاصة بيه، وإحنا مش مسؤولين عن سياسة أي موقع خارجي ولا عن البيانات اللي بيدخلها.</p>
-        </section>
+      <section class="sec glass reveal" id="s6">
+        <h2><span class="num">06</span>الروابط والخدمات الخارجية</h2>
+        <p>فيه روابط في التطبيق بتفتح برّه، زي قنواتي وروابط التحميل والملفات. لما تفتح رابط خارجي، بتنتقل لموقع تاني له سياسة خصوصية خاصة بيه، وإحنا مش مسؤولين عن سياسة أي موقع خارجي ولا عن البيانات اللي بيدخلها.</p>
+      </section>
 
-        <section class="sec" id="s7">
-          <h2><span class="num">07</span>حقوقك</h2>
-          <p>بما إننا مش بنجمع بياناتك، فمفيش عندنا ملف بيانات عنك تطلبه أو تطلب مسحه. اللي بيمس بياناتك هو تيليجرام، وحقوقك في الوصول لبياناتك أو تصحيحها أو حذف حسابك بتتم من إعدادات تيليجرام أو من دعم تيليجرام.</p>
-          <p>ولو عندك أي سؤال أو استفسار عن الخصوصية في التطبيق، تواصل معايا مباشرة من القنوات تحت.</p>
-        </section>
+      <section class="sec glass reveal" id="s7">
+        <h2><span class="num">07</span>حقوقك</h2>
+        <p>بما إننا مش بنجمع بياناتك، فمفيش عندنا ملف بيانات عنك تطلبه أو تطلب مسحه. اللي بيمس بياناتك هو تيليجرام، وحقوقك في الوصول لبياناتك أو تصحيحها أو حذف حسابك بتتم من إعدادات تيليجرام أو من دعم تيليجرام.</p>
+        <p>ولو عندك أي سؤال أو استفسار عن الخصوصية في التطبيق، تواصل معايا مباشرة من القنوات تحت.</p>
+      </section>
 
-        <section class="sec" id="s9">
-          <h2><span class="num">09</span>تحديثات السياسة</h2>
-          <p>لو حصل أي تغيير في التطبيق يخص الخصوصية، السياسة دي هتتحدّث وهيتغيّر تاريخ آخر تحديث فوق. النسخة المنشورة هنا هي النسخة السارية.</p>
-        </section>
-
-      </div>
-
-      <section class="channels" id="s8">
+      <section class="channels glass reveal" id="s8">
         <h2><span class="num">08</span>حقوقي وقنواتي</h2>
         <p class="sub"><span>المطور MOHASABRY MODDER</span><span>كل الحقوق محفوظة © 2026</span></p>
         <div class="links">
@@ -283,6 +308,12 @@
           </a>
         </div>
       </section>
+
+      <section class="sec glass reveal" id="s9">
+        <h2><span class="num">09</span>تحديثات السياسة</h2>
+        <p>لو حصل أي تغيير في التطبيق يخص الخصوصية، السياسة دي هتتحدّث وهيتغيّر تاريخ آخر تحديث فوق. النسخة المنشورة هنا هي النسخة السارية.</p>
+      </section>
+
     </main>
   </div>
 
@@ -295,13 +326,17 @@
 
 <script>
 (function(){
-  var b=document.getElementById('bar');
-  function u(){
-    var h=document.documentElement,
-        m=(h.scrollHeight-h.clientHeight)||1;
-    b.style.width=(Math.min(100,(h.scrollTop||document.body.scrollTop)/m*100))+'%';
-  }
+  var b=document.getElementById('bar'),h=document.documentElement;
+  function u(){var m=(h.scrollHeight-h.clientHeight)||1;b.style.width=Math.min(100,(h.scrollTop||document.body.scrollTop)/m*100)+'%';}
   addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){
+    els.forEach(function(e){e.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  els.forEach(function(e){io.observe(e)});
 })();
 </script>
 </body>
