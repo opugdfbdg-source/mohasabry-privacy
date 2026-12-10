@@ -157,8 +157,8 @@
   footer{margin:26px auto 0;max-width:1080px;padding:22px 6px 34px;text-align:center;
     border-top:1px solid var(--line)}
   footer .dev{font-weight:800;color:#fff;letter-spacing:.06em;font-size:14px}
-  footer .meta{color:#7d8fa3;font-size:12.5px;margin-top:6px;line-height:1.9}
-  footer .dot{color:#3b4a5a;margin:0 7px}
+  footer .meta{display:flex;flex-wrap:wrap;justify-content:center;color:#7d8fa3;font-size:12.5px;margin-top:6px;line-height:1.9}
+  footer .meta span+span::before{content:"·";color:#3b4a5a;margin:0 8px}
 
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
     a.card{transition:none} #bar{transition:none}}
@@ -287,7 +287,7 @@
 
   <footer>
     <div class="dev">MOHASABRY MODDER</div>
-    <div class="meta">تطبيق MOHASABRY GRAM<span class="dot">·</span>سياسة الخصوصية<span class="dot">·</span>الإصدار 1.1<span class="dot">·</span>10 ديسمبر 2026</div>
+    <div class="meta"><span>تطبيق MOHASABRY GRAM</span><span>سياسة الخصوصية</span><span>الإصدار 1.1</span><span>10 ديسمبر 2026</span></div>
   </footer>
 
 </div>
